@@ -1,0 +1,17 @@
+# docker-compose.yml
+
+services:
+  db:
+    image: postgres:15
+    container_name: social_support_db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: social_support_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
